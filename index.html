@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SchoolBrug - Cultuurdag</title>
+<style>
+:root{
+  --dark:#201408;--brown:#6f3b1f;--orange:#c7603a;--gold:#dfaa4a;
+  --cream:#f8efe4;--card:#fffaf4;--line:#ead8c7;--text:#2c2117;--muted:#715d4a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--text);font-family:Arial,Helvetica,sans-serif;padding-bottom:80px}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;margin-top:0}
+button,input,select,textarea{font:inherit}
+.top{position:sticky;top:0;z-index:20;background:var(--dark);color:#fff;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{font-family:Georgia,serif;font-size:25px;font-weight:900}.logo span{color:var(--gold)}
+.langs{display:flex;gap:6px;overflow-x:auto}.langs button{border:1px solid rgba(255,255,255,.3);background:#352414;color:#fff;border-radius:999px;width:34px;height:34px;cursor:pointer;flex:0 0 auto}.langs button.active{background:var(--gold);color:#1b1208}
+.nav{position:sticky;top:58px;z-index:19;background:#f1e3d2;border-bottom:1px solid var(--line);display:flex;gap:5px;overflow-x:auto;padding:0 8px}
+.nav button{border:0;background:transparent;color:#604832;font-weight:800;padding:14px 12px;white-space:nowrap;cursor:pointer;border-bottom:3px solid transparent}
+.nav button.active{color:var(--orange);border-bottom-color:var(--orange)}
+.container{max-width:1050px;margin:auto;padding:18px}
+.hero{background:linear-gradient(130deg,#8d4020,#c75d39,#dea849);color:white;border-radius:24px;padding:26px;margin-top:10px;box-shadow:0 20px 45px rgba(60,30,10,.18)}
+.hero h1{font-size:38px;margin-bottom:8px}.hero p{font-size:17px;line-height:1.5;font-weight:650}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0}.chip{background:rgba(255,255,255,.18);border-radius:999px;padding:8px 12px;font-weight:800}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.btn{border:0;border-radius:14px;padding:13px 16px;font-weight:900;cursor:pointer}.btn.light{background:#fff;color:var(--orange)}.btn.dark{background:var(--dark);color:#fff}.btn.orange{background:var(--orange);color:#fff}.btn.green{background:#25D366;color:#fff}
+.section{display:none;padding:22px 0}.section.active{display:block;animation:fade .2s ease}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.title{display:flex;align-items:center;gap:10px;margin:10px 0 14px}.title span{background:#fff3e8;border-radius:12px;padding:8px}.title h2{font-size:30px;margin:0}
+.info{background:#fff3e8;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:16px;font-weight:700;line-height:1.45;color:#654b35}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 25px rgba(60,30,10,.08);overflow:hidden;margin-bottom:16px}
+.cardHead{border-bottom:1px solid var(--line);padding:16px 18px;display:flex;justify-content:space-between;gap:10px;align-items:center}.cardHead h3{margin:0}
+.cardBody{padding:18px}
+.grid{display:grid;gap:12px}.grid2{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:repeat(3,1fr)}
+.tile{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;gap:12px;align-items:flex-start}.tile.click{cursor:pointer}.tile.click:hover{outline:2px solid var(--orange)}.tile b{display:block;margin-bottom:5px}.tile small{color:var(--muted);line-height:1.35}
+.field{width:100%;border:1px solid var(--line);border-radius:13px;padding:13px;background:#fff;margin-top:6px}label{font-weight:900}
+.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.full{grid-column:1/-1}
+.notice{display:none;background:#eaf7ed;color:#255a34;border-radius:14px;padding:13px;margin-top:12px;font-weight:900}
+.row{display:grid;grid-template-columns:85px 1fr auto;gap:12px;align-items:center;padding:14px;border-bottom:1px solid var(--line)}.time{font-weight:900;color:var(--orange)}.done{text-decoration:line-through;opacity:.55}
+.words{display:grid;gap:8px}.word{display:grid;grid-template-columns:1fr 1.5fr 1.5fr auto;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
+.item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px}
+.chat{height:260px;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px}.msg{max-width:86%;padding:10px 13px;border-radius:16px;margin:7px 0;line-height:1.35}.bot{background:#f2e7dc}.me{background:var(--orange);color:#fff;margin-left:auto}
+.qrbox{display:grid;grid-template-columns:260px 1fr;gap:20px;align-items:center}.qr{background:#fff;border-radius:20px;padding:15px;text-align:center;min-height:250px}
+.counter{font-size:30px;font-weight:900;color:var(--orange)}
+.bottom{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 3px;z-index:50}.bottom button{border:0;background:transparent;font-weight:900;font-size:12px;color:#4d3b29}
+.float{position:fixed;right:15px;bottom:82px;width:56px;height:56px;border-radius:999px;background:#25D366;color:white;display:flex;align-items:center;justify-content:center;font-size:27px;text-decoration:none;box-shadow:0 10px 28px rgba(0,0,0,.22)}
+.rtl{direction:rtl;text-align:right}
+@media(max-width:760px){
+  .hero{border-radius:0;margin-left:-18px;margin-right:-18px}.hero h1{font-size:31px}
+  .grid2,.grid3,.formgrid,.qrbox{grid-template-columns:1fr}.row{grid-template-columns:1fr}.word{grid-template-columns:1fr}
+  .actions .btn{width:100%}.nav{top:56px}.nav button{font-size:14px;padding:13px 10px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo">School<span>Brug</span></div>
+  <div class="langs" id="langs"></div>
+</header>
+<nav class="nav" id="nav"></nav>
+
+<main class="container">
+  <div class="hero">
+    <div style="letter-spacing:.2em;text-transform:uppercase;font-weight:900;color:#ffe8b9" data-t="heroKicker">✨ Digitale brug tussen school en ouders</div>
+    <h1 data-t="heroTitle">Cultuurdag 2026</h1>
+    <p data-t="heroText">Zaterdag 24 mei • 10:00 – 14:00 • De Regenboogschool. Ouders kunnen zich aanmelden, info vertalen, woorden opzoeken en vragen stellen.</p>
+    <div class="chips">
+      <span class="chip" data-t="chip1">👨‍👩‍👧 Gezinnen welkom</span>
+      <span class="chip" data-t="chip2">🍽️ Gerechten meenemen</span>
+      <span class="chip" data-t="chip3">🌍 Meertalig</span>
+      <span class="chip" data-t="chip4">📱 QR-code</span>
+    </div>
+    <div class="actions">
+      <button class="btn light" onclick="openTab('aanmelden')" data-t="btnSignup">✓ Aanmelden</button>
+      <button class="btn light" onclick="openTab('woordenboek')" data-t="btnDict">📖 Woordenboek</button>
+      <button class="btn light" onclick="speakText(t('heroTitle') + '. ' + t('heroText'))" data-t="btnListen">🔊 Luister</button>
+    </div>
+  </div>
+
+  <section id="home" class="section active">
+    <div class="title"><span>🏠</span><h2 data-t="homeTitle">Startpagina</h2></div>
+    <div class="info" data-t="homeInfo">Hier krijgen ouders meteen een overzicht. Alles op deze website heeft een functie: aanmelden, vertalen, QR-code, woordenboek, ouderbuddy en praktische info.</div>
+    <div class="grid grid3">
+      <div class="card"><div class="cardBody"><div class="counter" id="countParents">23</div><b data-t="parentsRegistered">ouders aangemeld</b><br><small data-t="liveCounter">Live demo-teller</small></div></div>
+      <div class="card"><div class="cardBody"><div class="counter">12</div><b data-t="languagesAvailable">talen beschikbaar</b><br><small data-t="chooseLang">Ouders kiezen bovenaan hun taal</small></div></div>
+      <div class="card"><div class="cardBody"><div class="counter">8</div><b data-t="schoolWords">schoolwoorden</b><br><small data-t="withAudio">Met uitleg en audio</small></div></div>
+    </div>
+    <div class="card">
+      <div class="cardHead"><h3 data-t="classMap">Onze klassenkaart</h3><b data-t="clickable">klikbaar</b></div>
+      <div class="cardBody grid grid3" id="countries"></div>
+    </div>
+    <div class="notice" id="countryNotice"></div>
+  </section>
+
+  <section id="cultuurdag" class="section">
+    <div class="title"><span>🌍</span><h2 data-t="programTitle">Programma cultuurdag</h2></div>
+    <div class="info" data-t="programInfo">Deze tab toont het programma. Je kan onderdelen afvinken tijdens de dag om te tonen wat al gebeurd is.</div>
+    <div class="card"><div class="cardHead"><h3 data-t="planning">Planning</h3><b id="programCount">0/7 klaar</b></div><div id="programList"></div></div>
+  </section>
+
+  <section id="aanmelden" class="section">
+    <div class="title"><span>✅</span><h2 data-t="signupTitle">Aanmelden</h2></div>
+    <div class="info" data-t="signupInfo">Ouders kunnen zich hier inschrijven. In deze demo wordt de inschrijving opgeslagen in de browser. Online kan dit via Netlify Forms echt binnenkomen.</div>
+    <div class="card"><div class="cardBody">
+      <form id="signupForm">
+        <div class="formgrid">
+          <div><label data-t="parentName">Naam ouder</label><input class="field" name="ouder" required></div>
+          <div><label data-t="studentName">Naam leerling</label><input class="field" name="leerling" required></div>
+          <div><label data-t="classLabel">Klas</label><input class="field" name="klas" data-ph="classPh" placeholder="bv. 2B"></div>
+          <div><label data-t="peopleLabel">Aantal personen</label><input class="field" name="personen" type="number" min="1" value="1"></div>
+          <div><label data-t="preferredLang">Voorkeurstaal</label><select class="field" name="taal" id="taalSelect"></select></div>
+          <div><label data-t="phoneLabel">Telefoon / WhatsApp</label><input class="field" name="telefoon"></div>
+          <div class="full"><label data-t="bringLabel">Ik wil iets meebrengen</label><textarea class="field" name="meebrengen" rows="3" data-ph="bringPh" placeholder="Gerecht, muziek, verhaal, foto's..."></textarea></div>
+          <div class="full"><label><input type="checkbox" name="buddy"> <span data-t="needBuddy">Ik wil taalhulp of een ouderbuddy</span></label></div>
+        </div>
+        <div class="actions"><button class="btn orange" type="submit" data-t="submitSignup">Aanmelding versturen</button><button class="btn green" type="button" onclick="whatsapp()" data-t="whatsappBtn">WhatsApp school</button></div>
+        <div class="notice" id="signupNotice" data-t="signupSuccess">Bedankt! De aanmelding is opgeslagen.</div>
+      </form>
+    </div></div>
+  </section>
+
+  <section id="woordenboek" class="section">
+    <div class="title"><span>📖</span><h2 data-t="dictTitle">Schoolwoordenboek</h2></div>
+    <div class="info" data-t="dictInfo">Zoek moeilijke schoolwoorden. Kies een taal en klik op 🔊 om de uitleg te laten voorlezen.</div>
+    <div class="card"><div class="cardBody">
+      <div class="formgrid">
+        <input class="field" id="wordSearch" data-ph="searchWordPh" placeholder="Zoek bv. CLB, Smartschool, oudercontact..." oninput="renderDictionary()">
+        <select class="field" id="dictLang" onchange="renderDictionary()"></select>
+      </div>
+      <div class="words" id="dictionary" style="margin-top:14px"></div>
+    </div></div>
+  </section>
+
+  <section id="recepten" class="section">
+    <div class="title"><span>🍲</span><h2 data-t="recipesTitle">Recepten & meebrengen</h2></div>
+    <div class="info" data-t="recipesInfo">Ouders zien wat handig is om mee te brengen en kunnen zelf een idee toevoegen.</div>
+    <div class="grid grid2">
+      <div class="card"><div class="cardHead"><h3 data-t="ideasTitle">Ideeën</h3></div><div class="cardBody grid" id="recipeIdeas"></div></div>
+      <div class="card"><div class="cardHead"><h3 data-t="addSomething">Voeg iets toe</h3></div><div class="cardBody">
+        <label data-t="dishName">Naam gerecht/bijdrage</label><input class="field" id="recipeName" data-ph="dishPh" placeholder="bv. koekjes, thee, couscous">
+        <label style="margin-top:12px" data-t="remark">Opmerking</label><textarea class="field" id="recipeNote" rows="3" data-ph="remarkPh" placeholder="bv. halal, vegetarisch, bevat noten..."></textarea>
+        <button class="btn orange" style="width:100%;margin-top:12px" onclick="addRecipe()" data-t="addBtn">Toevoegen</button>
+        <div id="customRecipes" style="margin-top:14px"></div>
+      </div></div>
+    </div>
+  </section>
+
+  <section id="fatima" class="section">
+    <div class="title"><span>💬</span><h2 data-t="fatimaTitle">Vraag Fatima</h2></div>
+    <div class="info" data-t="fatimaInfo">Een simpele helpdesk-chat voor vaak gestelde vragen. Dit is bewust veilig en voorspelbaar voor ouders.</div>
+    <div class="card"><div class="cardBody">
+      <div class="chat" id="chat"><div class="msg bot" data-t="fatimaWelcome">Hallo, ik help je met vragen over de cultuurdag.</div></div>
+      <div class="actions">
+        <button class="btn orange" onclick="ask('time')" data-t="qTime">Hoe laat?</button>
+        <button class="btn orange" onclick="ask('food')" data-t="qFood">Mag ik eten meenemen?</button>
+        <button class="btn orange" onclick="ask('language')" data-t="qLang">Ik spreek geen Nederlands</button>
+        <button class="btn orange" onclick="ask('child')" data-t="qChild">Mag mijn kind mee?</button>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:12px"><input class="field" id="chatInput" data-ph="chatPh" placeholder="Typ je vraag..."><button class="btn orange" onclick="askCustom()">➤</button></div>
+    </div></div>
+  </section>
+
+  <section id="meedoen" class="section">
+    <div class="title"><span>🤝</span><h2 data-t="joinTitle">Meedoen als ouder</h2></div>
+    <div class="info" data-t="joinInfo">Ouders kunnen aanduiden hoe ze willen helpen. Zo wordt ouderparticipatie concreet.</div>
+    <div class="grid grid2">
+      <div class="card"><div class="cardBody">
+        <label data-t="parentName">Naam ouder</label><input class="field" id="buddyName">
+        <label style="margin-top:12px" data-t="helpWith">Ik wil helpen met</label><select class="field" id="buddyTask"></select>
+        <label style="margin-top:12px" data-t="languagesLabel">Taal/talen</label><input class="field" id="buddyLang" data-ph="languagesPh" placeholder="bv. Arabisch, Somalisch, Frans">
+        <button class="btn orange" style="width:100%;margin-top:12px" onclick="addBuddy()" data-t="joinBtn">Ik doe mee</button>
+      </div></div>
+      <div class="card"><div class="cardHead"><h3 data-t="buddyList">Ouderbuddy-lijst</h3><b id="buddyCount">0</b></div><div class="cardBody" id="buddyList"></div></div>
+    </div>
+  </section>
+
+  <section id="qr" class="section">
+    <div class="title"><span>🌐</span><h2 data-t="qrTitle">QR-code</h2></div>
+    <div class="info" data-t="qrInfo">Vul de echte online link in zodra je de website online hebt gezet. Klik daarna op QR vernieuwen.</div>
+    <div class="card"><div class="cardBody qrbox">
+      <div class="qr" id="qrCode"></div>
+      <div>
+        <h3 data-t="scanTitle">Scan naar de website</h3>
+        <input class="field" id="qrUrl">
+        <div class="actions"><button class="btn orange" onclick="makeQR()" data-t="refreshQR">QR vernieuwen</button><button class="btn dark" onclick="window.print()" data-t="printBtn">Printen</button><button class="btn green" onclick="shareSite()" data-t="shareBtn">Delen</button></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section id="info" class="section">
+    <div class="title"><span>ℹ️</span><h2 data-t="infoTitle">Praktische info</h2></div>
+    <div class="info" data-t="infoInfo">Alle praktische info staat hier in duidelijke tegels zodat ouders niet door lange brieven moeten zoeken.</div>
+    <div class="grid grid2">
+      <div class="tile"><span>📅</span><div><b data-t="dateTitle">Datum</b><small data-t="dateText">Zaterdag 24 mei, 10:00–14:00</small></div></div>
+      <div class="tile"><span>📍</span><div><b data-t="locationTitle">Locatie</b><small data-t="locationText">De Regenboogschool, inkomhal en speelplaats</small></div></div>
+      <div class="tile"><span>👨‍👩‍👧</span><div><b data-t="childrenTitle">Kinderen welkom</b><small data-t="childrenText">Broers en zussen mogen meekomen.</small></div></div>
+      <div class="tile"><span>💸</span><div><b data-t="freeTitle">Gratis</b><small data-t="freeText">De activiteit is volledig gratis.</small></div></div>
+      <div class="tile"><span>🌍</span><div><b data-t="languageHelpTitle">Taalhulp</b><small data-t="languageHelpText">Er zijn ouderbuddy’s en vertaalkaarten beschikbaar.</small></div></div>
+      <div class="tile"><span>♿</span><div><b data-t="accessTitle">Toegankelijk</b><small data-t="accessText">Ouders mogen altijd hulp vragen aan het onthaal.</small></div></div>
+    </div>
+  </section>
+
+  <section id="admin" class="section">
+    <div class="title"><span>🔐</span><h2 data-t="adminTitle">Mini admin</h2></div>
+    <div class="info" data-t="adminInfo">Voor je presentatie: hier zie je demo-aanmeldingen, recepten en ouderbuddy’s. Je kan aanmeldingen downloaden als CSV.</div>
+    <div class="grid grid3">
+      <div class="card"><div class="cardBody"><div class="counter" id="adminSignups">0</div><b data-t="adminSignupsLabel">Aanmeldingen</b></div></div>
+      <div class="card"><div class="cardBody"><div class="counter" id="adminRecipes">0</div><b data-t="adminRecipesLabel">Receptideeën</b></div></div>
+      <div class="card"><div class="cardBody"><div class="counter" id="adminBuddies">0</div><b data-t="adminBuddiesLabel">Ouderbuddy’s</b></div></div>
+    </div>
+    <div class="card"><div class="cardBody"><div class="actions"><button class="btn orange" onclick="downloadCSV()" data-t="downloadCSV">Download CSV</button><button class="btn dark" onclick="clearDemo()" data-t="clearDemo">Wis demo-data</button></div><h3 data-t="adminSignupsLabel">Aanmeldingen</h3><div id="adminList"></div></div></div>
+  </section>
+</main>
+
+<a class="float" href="https://wa.me/32000000000?text=Hallo%2C%20ik%20heb%20een%20vraag%20over%20de%20cultuurdag." target="_blank">💬</a>
+<div class="bottom">
+  <button onclick="openTab('home')">🏠<br><span data-t="bottomHome">Home</span></button>
+  <button onclick="openTab('cultuurdag')">🌍<br><span data-t="bottomDay">Dag</span></button>
+  <button onclick="openTab('aanmelden')">✅<br><span data-t="bottomSignup">Inschr.</span></button>
+  <button onclick="openTab('woordenboek')">📖<br><span data-t="bottomWords">Woorden</span></button>
+  <button onclick="openTab('fatima')">💬<br><span data-t="bottomHelp">Help</span></button>
+</div>
+
+<script>
+const languages=[['nl','🇳🇱','Nederlands'],['fr','🇫🇷','Français'],['ar','🇲🇦','العربية'],['tr','🇹🇷','Türkçe'],['so','🇸🇴','Soomaali'],['ru','🇷🇺','Русский'],['fa','🇮🇷','فارسی'],['ps','🇦🇫','پښتو'],['prs','🇦🇫','دری'],['en','🇬🇧','English'],['ro','🇷🇴','Română'],['uk','🇺🇦','Українська']];
+const rtl=['ar','fa','ps','prs'];
+
+const labels={
+nl:{home:'🏠 Home',cultuurdag:'🌍 Cultuurdag',aanmelden:'✅ Aanmelden',woordenboek:'📖 Woordenboek',recepten:'🍲 Recepten',fatima:'💬 Vraag Fatima',meedoen:'🤝 Meedoen',qr:'🌐 QR-code',info:'ℹ️ Info',admin:'🔐 Admin'},
+fr:{home:'🏠 Accueil',cultuurdag:'🌍 Journée',aanmelden:'✅ Inscription',woordenboek:'📖 Dictionnaire',recepten:'🍲 Recettes',fatima:'💬 Demander',meedoen:'🤝 Participer',qr:'🌐 QR-code',info:'ℹ️ Infos',admin:'🔐 Admin'},
+ar:{home:'🏠 الرئيسية',cultuurdag:'🌍 اليوم الثقافي',aanmelden:'✅ التسجيل',woordenboek:'📖 قاموس',recepten:'🍲 وصفات',fatima:'💬 اسأل فاطمة',meedoen:'🤝 المشاركة',qr:'🌐 QR',info:'ℹ️ معلومات',admin:'🔐 إدارة'},
+tr:{home:'🏠 Ana sayfa',cultuurdag:'🌍 Kültür günü',aanmelden:'✅ Kayıt',woordenboek:'📖 Sözlük',recepten:'🍲 Tarifler',fatima:'💬 Fatima’ya sor',meedoen:'🤝 Katıl',qr:'🌐 QR',info:'ℹ️ Bilgi',admin:'🔐 Admin'},
+so:{home:'🏠 Bogga hore',cultuurdag:'🌍 Maalinta dhaqanka',aanmelden:'✅ Isdiiwaan',woordenboek:'📖 Qaamuus',recepten:'🍲 Cuntooyin',fatima:'💬 Weydii Fatima',meedoen:'🤝 Ka qaybgal',qr:'🌐 QR',info:'ℹ️ Xog',admin:'🔐 Admin'},
+ru:{home:'🏠 Главная',cultuurdag:'🌍 День культуры',aanmelden:'✅ Регистрация',woordenboek:'📖 Словарь',recepten:'🍲 Рецепты',fatima:'💬 Спросить',meedoen:'🤝 Участвовать',qr:'🌐 QR',info:'ℹ️ Инфо',admin:'🔐 Админ'},
+fa:{home:'🏠 خانه',cultuurdag:'🌍 روز فرهنگی',aanmelden:'✅ ثبت‌نام',woordenboek:'📖 واژه‌نامه',recepten:'🍲 غذاها',fatima:'💬 از فاطمه بپرس',meedoen:'🤝 شرکت',qr:'🌐 QR',info:'ℹ️ اطلاعات',admin:'🔐 مدیر'},
+ps:{home:'🏠 کور',cultuurdag:'🌍 کلتوري ورځ',aanmelden:'✅ نوم لیکنه',woordenboek:'📖 قاموس',recepten:'🍲 خواړه',fatima:'💬 له فاطمې وپوښتئ',meedoen:'🤝 ګډون',qr:'🌐 QR',info:'ℹ️ معلومات',admin:'🔐 اداره'},
+prs:{home:'🏠 خانه',cultuurdag:'🌍 روز فرهنگی',aanmelden:'✅ ثبت نام',woordenboek:'📖 لغت‌نامه',recepten:'🍲 غذاها',fatima:'💬 از فاطمه بپرس',meedoen:'🤝 سهم گرفتن',qr:'🌐 QR',info:'ℹ️ معلومات',admin:'🔐 ادمین'},
+en:{home:'🏠 Home',cultuurdag:'🌍 Culture day',aanmelden:'✅ Sign up',woordenboek:'📖 Dictionary',recepten:'🍲 Recipes',fatima:'💬 Ask Fatima',meedoen:'🤝 Join',qr:'🌐 QR-code',info:'ℹ️ Info',admin:'🔐 Admin'},
+ro:{home:'🏠 Acasă',cultuurdag:'🌍 Zi culturală',aanmelden:'✅ Înscriere',woordenboek:'📖 Dicționar',recepten:'🍲 Rețete',fatima:'💬 Întreabă',meedoen:'🤝 Participă',qr:'🌐 QR',info:'ℹ️ Info',admin:'🔐 Admin'},
+uk:{home:'🏠 Головна',cultuurdag:'🌍 День культури',aanmelden:'✅ Реєстрація',woordenboek:'📖 Словник',recepten:'🍲 Рецепти',fatima:'💬 Запитати',meedoen:'🤝 Участь',qr:'🌐 QR',info:'ℹ️ Інфо',admin:'🔐 Адмін'}
+};
+const base={
+heroKicker:'✨ Digitale brug tussen school en ouders',heroTitle:'Cultuurdag 2026',heroText:'Zaterdag 24 mei • 10:00 – 14:00 • De Regenboogschool. Ouders kunnen zich aanmelden, info vertalen, woorden opzoeken en vragen stellen.',
+chip1:'👨‍👩‍👧 Gezinnen welkom',chip2:'🍽️ Gerechten meenemen',chip3:'🌍 Meertalig',chip4:'📱 QR-code',btnSignup:'✓ Aanmelden',btnDict:'📖 Woordenboek',btnListen:'🔊 Luister',
+homeTitle:'Startpagina',homeInfo:'Hier krijgen ouders meteen een overzicht. Alles op deze website heeft een functie: aanmelden, vertalen, QR-code, woordenboek, ouderbuddy en praktische info.',
+parentsRegistered:'ouders aangemeld',liveCounter:'Live demo-teller',languagesAvailable:'talen beschikbaar',chooseLang:'Ouders kiezen bovenaan hun taal',schoolWords:'schoolwoorden',withAudio:'Met uitleg en audio',classMap:'Onze klassenkaart',clickable:'klikbaar',
+programTitle:'Programma cultuurdag',programInfo:'Deze tab toont het programma. Je kan onderdelen afvinken tijdens de dag om te tonen wat al gebeurd is.',planning:'Planning',
+signupTitle:'Aanmelden',signupInfo:'Ouders kunnen zich hier inschrijven. In deze demo wordt de inschrijving opgeslagen in de browser. Online kan dit via Netlify Forms echt binnenkomen.',
+parentName:'Naam ouder',studentName:'Naam leerling',classLabel:'Klas',classPh:'bv. 2B',peopleLabel:'Aantal personen',preferredLang:'Voorkeurstaal',phoneLabel:'Telefoon / WhatsApp',bringLabel:'Ik wil iets meebrengen',bringPh:"Gerecht, muziek, verhaal, foto's...",needBuddy:'Ik wil taalhulp of een ouderbuddy',submitSignup:'Aanmelding versturen',whatsappBtn:'WhatsApp school',signupSuccess:'Bedankt! De aanmelding is opgeslagen.',
+dictTitle:'Schoolwoordenboek',dictInfo:'Zoek moeilijke schoolwoorden. Kies een taal en klik op 🔊 om de uitleg te laten voorlezen.',searchWordPh:'Zoek bv. CLB, Smartschool, oudercontact...',
+recipesTitle:'Recepten & meebrengen',recipesInfo:'Ouders zien wat handig is om mee te brengen en kunnen zelf een idee toevoegen.',ideasTitle:'Ideeën',addSomething:'Voeg iets toe',dishName:'Naam gerecht/bijdrage',dishPh:'bv. koekjes, thee, couscous',remark:'Opmerking',remarkPh:'bv. halal, vegetarisch, bevat noten...',addBtn:'Toevoegen',
+fatimaTitle:'Vraag Fatima',fatimaInfo:'Een simpele helpdesk-chat voor vaak gestelde vragen. Dit is bewust veilig en voorspelbaar voor ouders.',fatimaWelcome:'Hallo, ik help je met vragen over de cultuurdag.',qTime:'Hoe laat?',qFood:'Mag ik eten meenemen?',qLang:'Ik spreek geen Nederlands',qChild:'Mag mijn kind mee?',chatPh:'Typ je vraag...',
+joinTitle:'Meedoen als ouder',joinInfo:'Ouders kunnen aanduiden hoe ze willen helpen. Zo wordt ouderparticipatie concreet.',helpWith:'Ik wil helpen met',languagesLabel:'Taal/talen',languagesPh:'bv. Arabisch, Somalisch, Frans',joinBtn:'Ik doe mee',buddyList:'Ouderbuddy-lijst',
+qrTitle:'QR-code',qrInfo:'Vul de echte online link in zodra je de website online hebt gezet. Klik daarna op QR vernieuwen.',scanTitle:'Scan naar de website',refreshQR:'QR vernieuwen',printBtn:'Printen',shareBtn:'Delen',
+infoTitle:'Praktische info',infoInfo:'Alle praktische info staat hier in duidelijke tegels zodat ouders niet door lange brieven moeten zoeken.',dateTitle:'Datum',dateText:'Zaterdag 24 mei, 10:00–14:00',locationTitle:'Locatie',locationText:'De Regenboogschool, inkomhal en speelplaats',childrenTitle:'Kinderen welkom',childrenText:'Broers en zussen mogen meekomen.',freeTitle:'Gratis',freeText:'De activiteit is volledig gratis.',languageHelpTitle:'Taalhulp',languageHelpText:'Er zijn ouderbuddy’s en vertaalkaarten beschikbaar.',accessTitle:'Toegankelijk',accessText:'Ouders mogen altijd hulp vragen aan het onthaal.',
+adminTitle:'Mini admin',adminInfo:'Voor je presentatie: hier zie je demo-aanmeldingen, recepten en ouderbuddy’s. Je kan aanmeldingen downloaden als CSV.',adminSignupsLabel:'Aanmeldingen',adminRecipesLabel:'Receptideeën',adminBuddiesLabel:'Ouderbuddy’s',downloadCSV:'Download CSV',clearDemo:'Wis demo-data',
+bottomHome:'Home',bottomDay:'Dag',bottomSignup:'Inschr.',bottomWords:'Woorden',bottomHelp:'Help'
+};
+const translations={
+nl:{},
+fr:{heroKicker:'✨ Pont numérique entre l’école et les parents',heroTitle:'Journée culturelle 2026',heroText:'Samedi 24 mai • 10:00 – 14:00 • École De Regenboog. Les parents peuvent s’inscrire, traduire les infos, chercher des mots et poser des questions.',chip1:'👨‍👩‍👧 Familles bienvenues',chip2:'🍽️ Apporter un plat',chip3:'🌍 Multilingue',chip4:'📱 QR-code',btnSignup:'✓ S’inscrire',btnDict:'📖 Dictionnaire',btnListen:'🔊 Écouter',homeTitle:'Accueil',homeInfo:'Les parents voient directement l’essentiel. Chaque partie du site a une fonction: inscription, traduction, QR-code, dictionnaire, parent-buddy et infos pratiques.',parentsRegistered:'parents inscrits',liveCounter:'Compteur démo',languagesAvailable:'langues disponibles',chooseLang:'Les parents choisissent leur langue en haut',schoolWords:'mots d’école',withAudio:'Avec explication et audio',classMap:'Carte de la classe',clickable:'cliquable',programTitle:'Programme',programInfo:'Cette page montre le programme. L’école peut cocher ce qui est déjà fait.',planning:'Planning',signupTitle:'Inscription',signupInfo:'Les parents peuvent s’inscrire ici. Dans cette démo, l’inscription est gardée dans le navigateur.',parentName:'Nom du parent',studentName:'Nom de l’élève',classLabel:'Classe',classPh:'ex. 2B',peopleLabel:'Nombre de personnes',preferredLang:'Langue préférée',phoneLabel:'Téléphone / WhatsApp',bringLabel:'Je veux apporter quelque chose',bringPh:'Plat, musique, histoire, photos...',needBuddy:'Je veux une aide linguistique ou un parent-buddy',submitSignup:'Envoyer l’inscription',whatsappBtn:'WhatsApp école',signupSuccess:'Merci! L’inscription est enregistrée.',dictTitle:'Dictionnaire scolaire',dictInfo:'Cherchez les mots difficiles de l’école. Choisissez une langue et cliquez sur 🔊.',searchWordPh:'Cherchez CLB, Smartschool, réunion...',recipesTitle:'Recettes & apports',recipesInfo:'Les parents voient ce qu’ils peuvent apporter et ajoutent une idée.',ideasTitle:'Idées',addSomething:'Ajouter quelque chose',dishName:'Nom du plat/apport',dishPh:'ex. biscuits, thé, couscous',remark:'Remarque',remarkPh:'ex. halal, végétarien, contient des noix...',addBtn:'Ajouter',fatimaTitle:'Demander à Fatima',fatimaInfo:'Un petit helpdesk pour questions fréquentes.',fatimaWelcome:'Bonjour, je vous aide avec la journée culturelle.',qTime:'Quelle heure?',qFood:'Puis-je apporter un plat?',qLang:'Je ne parle pas néerlandais',qChild:'Mon enfant peut venir?',chatPh:'Tapez votre question...',joinTitle:'Participer comme parent',joinInfo:'Les parents choisissent comment aider. La participation devient concrète.',helpWith:'Je veux aider avec',languagesLabel:'Langue(s)',languagesPh:'ex. arabe, somali, français',joinBtn:'Je participe',buddyList:'Liste parent-buddy',qrTitle:'QR-code',qrInfo:'Mettez le vrai lien quand le site est en ligne puis cliquez sur renouveler.',scanTitle:'Scanner vers le site',refreshQR:'Renouveler QR',printBtn:'Imprimer',shareBtn:'Partager',infoTitle:'Infos pratiques',infoInfo:'Toutes les infos pratiques sont en cartes claires.',dateTitle:'Date',dateText:'Samedi 24 mai, 10:00–14:00',locationTitle:'Lieu',locationText:'École De Regenboog, hall et cour',childrenTitle:'Enfants bienvenus',childrenText:'Frères et sœurs peuvent venir.',freeTitle:'Gratuit',freeText:'L’activité est gratuite.',languageHelpTitle:'Aide linguistique',languageHelpText:'Parent-buddies et cartes de traduction disponibles.',accessTitle:'Accessible',accessText:'Les parents peuvent demander de l’aide à l’accueil.',adminTitle:'Mini admin',adminInfo:'Pour la présentation: inscriptions, recettes et parent-buddies.',adminSignupsLabel:'Inscriptions',adminRecipesLabel:'Idées recettes',adminBuddiesLabel:'Parent-buddies',downloadCSV:'Télécharger CSV',clearDemo:'Effacer démo',bottomHome:'Accueil',bottomDay:'Jour',bottomSignup:'Inscr.',bottomWords:'Mots',bottomHelp:'Aide'},
+ar:{heroKicker:'✨ جسر رقمي بين المدرسة والأهالي',heroTitle:'اليوم الثقافي 2026',heroText:'السبت 24 ماي • 10:00 – 14:00 • مدرسة دي ريخنبوخ. يمكن للأهالي التسجيل وترجمة المعلومات والبحث عن الكلمات وطرح الأسئلة.',chip1:'👨‍👩‍👧 العائلات مرحب بها',chip2:'🍽️ إحضار أطباق',chip3:'🌍 متعدد اللغات',chip4:'📱 رمز QR',btnSignup:'✓ التسجيل',btnDict:'📖 القاموس',btnListen:'🔊 استمع',homeTitle:'الصفحة الرئيسية',homeInfo:'يرى الأهالي هنا نظرة عامة. كل جزء في الموقع له وظيفة: التسجيل، الترجمة، رمز QR، القاموس، المساعدة والمعلومات العملية.',parentsRegistered:'أولياء أمور مسجلون',liveCounter:'عداد تجريبي مباشر',languagesAvailable:'لغات متوفرة',chooseLang:'يختار الأهالي لغتهم في الأعلى',schoolWords:'كلمات مدرسية',withAudio:'مع شرح وصوت',classMap:'خريطة الصف',clickable:'قابل للنقر',programTitle:'برنامج اليوم الثقافي',programInfo:'تعرض هذه الصفحة البرنامج. يمكن للمدرسة وضع علامة على ما تم إنجازه.',planning:'البرنامج',signupTitle:'التسجيل',signupInfo:'يمكن للأهالي التسجيل هنا. في هذا العرض يتم حفظ التسجيل في المتصفح.',parentName:'اسم ولي الأمر',studentName:'اسم التلميذ',classLabel:'القسم',classPh:'مثلاً 2B',peopleLabel:'عدد الأشخاص',preferredLang:'اللغة المفضلة',phoneLabel:'الهاتف / واتساب',bringLabel:'أريد إحضار شيء',bringPh:'طبق، موسيقى، قصة، صور...',needBuddy:'أريد مساعدة لغوية أو ولي أمر مرافق',submitSignup:'إرسال التسجيل',whatsappBtn:'واتساب المدرسة',signupSuccess:'شكرًا! تم حفظ التسجيل.',dictTitle:'قاموس المدرسة',dictInfo:'ابحث عن الكلمات المدرسية الصعبة. اختر لغة واضغط على 🔊.',searchWordPh:'ابحث عن CLB، Smartschool، اجتماع...',recipesTitle:'وصفات وما يمكن إحضاره',recipesInfo:'يرى الأهالي ما يمكن إحضاره ويمكنهم إضافة فكرة.',ideasTitle:'أفكار',addSomething:'أضف شيئًا',dishName:'اسم الطبق/المساهمة',dishPh:'مثلاً بسكويت، شاي، كسكس',remark:'ملاحظة',remarkPh:'مثلاً حلال، نباتي، يحتوي على مكسرات...',addBtn:'إضافة',fatimaTitle:'اسأل فاطمة',fatimaInfo:'مساعدة بسيطة للأسئلة المتكررة.',fatimaWelcome:'مرحبًا، أساعدك في أسئلة اليوم الثقافي.',qTime:'ما الوقت؟',qFood:'هل يمكنني إحضار طعام؟',qLang:'أنا لا أتكلم الهولندية',qChild:'هل يمكن أن يأتي طفلي؟',chatPh:'اكتب سؤالك...',joinTitle:'المشاركة كولي أمر',joinInfo:'يمكن للأهالي اختيار طريقة المساعدة.',helpWith:'أريد المساعدة في',languagesLabel:'اللغة/اللغات',languagesPh:'مثلاً العربية، الصومالية، الفرنسية',joinBtn:'أشارك',buddyList:'قائمة المساعدين',qrTitle:'رمز QR',qrInfo:'ضع الرابط الحقيقي عندما يكون الموقع أونلاين ثم اضغط تحديث.',scanTitle:'امسح للوصول إلى الموقع',refreshQR:'تحديث QR',printBtn:'طباعة',shareBtn:'مشاركة',infoTitle:'معلومات عملية',infoInfo:'كل المعلومات العملية في بطاقات واضحة.',dateTitle:'التاريخ',dateText:'السبت 24 ماي، 10:00–14:00',locationTitle:'المكان',locationText:'مدرسة دي ريخنبوخ، المدخل والساحة',childrenTitle:'الأطفال مرحب بهم',childrenText:'يمكن للإخوة والأخوات الحضور.',freeTitle:'مجاني',freeText:'النشاط مجاني بالكامل.',languageHelpTitle:'مساعدة لغوية',languageHelpText:'المساعدون وبطاقات الترجمة متوفرة.',accessTitle:'سهل الوصول',accessText:'يمكن للأهالي طلب المساعدة في الاستقبال.',adminTitle:'إدارة مصغرة',adminInfo:'للعرض: التسجيلات، الوصفات والمساعدون.',adminSignupsLabel:'التسجيلات',adminRecipesLabel:'أفكار الأطباق',adminBuddiesLabel:'المساعدون',downloadCSV:'تحميل CSV',clearDemo:'مسح البيانات',bottomHome:'الرئيسية',bottomDay:'اليوم',bottomSignup:'تسجيل',bottomWords:'كلمات',bottomHelp:'مساعدة'},
+tr:{heroKicker:'✨ Okul ve veliler arasında dijital köprü',heroTitle:'Kültür Günü 2026',heroText:'Cumartesi 24 Mayıs • 10:00 – 14:00 • De Regenboogschool. Veliler kayıt olabilir, bilgileri çevirebilir, kelime arayabilir ve soru sorabilir.',btnSignup:'✓ Kayıt ol',btnDict:'📖 Sözlük',btnListen:'🔊 Dinle',homeTitle:'Ana sayfa',signupTitle:'Kayıt',dictTitle:'Okul sözlüğü',recipesTitle:'Tarifler ve katkılar',fatimaTitle:'Fatima’ya sor',joinTitle:'Veli olarak katıl',qrTitle:'QR-code',infoTitle:'Pratik bilgiler',parentName:'Veli adı',studentName:'Öğrenci adı',submitSignup:'Kaydı gönder',signupSuccess:'Teşekkürler! Kayıt kaydedildi.',fatimaWelcome:'Merhaba, kültür günü hakkında yardımcı olurum.',bottomHome:'Ana',bottomDay:'Gün',bottomSignup:'Kayıt',bottomWords:'Sözlük',bottomHelp:'Yardım'},
+so:{heroKicker:'✨ Buundo dijitaal ah oo u dhaxaysa dugsiga iyo waalidiinta',heroTitle:'Maalinta Dhaqanka 2026',heroText:'Sabti 24 May • 10:00 – 14:00 • De Regenboogschool. Waalidiintu way isdiiwaan gelin karaan, xogta way turjumi karaan, erayo way raadin karaan, su’aalo way weydiin karaan.',btnSignup:'✓ Isdiiwaan geli',btnDict:'📖 Qaamuus',btnListen:'🔊 Dhagayso',homeTitle:'Bogga hore',signupTitle:'Isdiiwaan gelin',dictTitle:'Qaamuuska dugsiga',recipesTitle:'Cuntooyin iyo wax la keeno',fatimaTitle:'Weydii Fatima',joinTitle:'Ka qaybgal waalid ahaan',qrTitle:'QR-code',infoTitle:'Xog muhiim ah',parentName:'Magaca waalidka',studentName:'Magaca ardayga',submitSignup:'Dir isdiiwaan gelinta',signupSuccess:'Mahadsanid! Waa la kaydiyay.',fatimaWelcome:'Salaan, waxaan kaa caawinayaa maalinta dhaqanka.',bottomHome:'Home',bottomDay:'Maalin',bottomSignup:'Diiwaan',bottomWords:'Erayo',bottomHelp:'Caawin'},
+ru:{heroKicker:'✨ Цифровой мост между школой и родителями',heroTitle:'День культуры 2026',heroText:'Суббота 24 мая • 10:00 – 14:00 • De Regenboogschool. Родители могут зарегистрироваться, перевести информацию, искать слова и задавать вопросы.',btnSignup:'✓ Зарегистрироваться',btnDict:'📖 Словарь',btnListen:'🔊 Слушать',homeTitle:'Главная',signupTitle:'Регистрация',dictTitle:'Школьный словарь',recipesTitle:'Рецепты и что принести',fatimaTitle:'Спросить Фатиму',joinTitle:'Участвовать как родитель',qrTitle:'QR-код',infoTitle:'Практическая информация',parentName:'Имя родителя',studentName:'Имя ученика',submitSignup:'Отправить регистрацию',signupSuccess:'Спасибо! Регистрация сохранена.',fatimaWelcome:'Здравствуйте, я помогу с вопросами о дне культуры.',bottomHome:'Главная',bottomDay:'День',bottomSignup:'Рег.',bottomWords:'Слова',bottomHelp:'Помощь'},
+fa:{heroKicker:'✨ پل دیجیتال بین مدرسه و والدین',heroTitle:'روز فرهنگی ۲۰۲۶',heroText:'شنبه ۲۴ می • ۱۰:۰۰ – ۱۴:۰۰ • مدرسه De Regenboog. والدین می‌توانند ثبت‌نام کنند، اطلاعات را ترجمه کنند، واژه‌ها را جستجو کنند و سؤال بپرسند.',btnSignup:'✓ ثبت‌نام',btnDict:'📖 واژه‌نامه',btnListen:'🔊 گوش دادن',homeTitle:'خانه',signupTitle:'ثبت‌نام',dictTitle:'واژه‌نامه مدرسه',recipesTitle:'غذاها و چیزهایی برای آوردن',fatimaTitle:'از فاطمه بپرس',joinTitle:'شرکت به عنوان والد',qrTitle:'کد QR',infoTitle:'اطلاعات عملی',parentName:'نام والد',studentName:'نام دانش‌آموز',submitSignup:'ارسال ثبت‌نام',signupSuccess:'سپاس! ثبت‌نام ذخیره شد.',fatimaWelcome:'سلام، من در مورد روز فرهنگی کمک می‌کنم.',bottomHome:'خانه',bottomDay:'روز',bottomSignup:'ثبت',bottomWords:'واژه‌ها',bottomHelp:'کمک'},
+ps:{heroKicker:'✨ د ښوونځي او والدینو ترمنځ ډیجیټل پل',heroTitle:'کلتوري ورځ ۲۰۲۶',heroText:'شنبه ۲۴ مې • ۱۰:۰۰ – ۱۴:۰۰ • De Regenboogschool. والدین نوم لیکنه کولای شي، معلومات ژباړلی شي، ټکي لټولی شي او پوښتنې کولای شي.',btnSignup:'✓ نوم لیکنه',btnDict:'📖 قاموس',btnListen:'🔊 واورئ',homeTitle:'کور',signupTitle:'نوم لیکنه',dictTitle:'د ښوونځي قاموس',recipesTitle:'خواړه او څه راوړل',fatimaTitle:'له فاطمې وپوښتئ',joinTitle:'د والد په توګه ګډون',qrTitle:'QR کوډ',infoTitle:'عملي معلومات',parentName:'د والد نوم',studentName:'د زده کوونکي نوم',submitSignup:'نوم لیکنه واستوئ',signupSuccess:'مننه! نوم لیکنه خوندي شوه.',fatimaWelcome:'سلام، زه د کلتوري ورځې په اړه مرسته کوم.',bottomHome:'کور',bottomDay:'ورځ',bottomSignup:'نوم',bottomWords:'ټکي',bottomHelp:'مرسته'},
+prs:{heroKicker:'✨ پل دیجیتلی بین مکتب و والدین',heroTitle:'روز فرهنگی ۲۰۲۶',heroText:'شنبه ۲۴ می • ۱۰:۰۰ – ۱۴:۰۰ • مکتب De Regenboog. والدین می‌توانند ثبت نام کنند، معلومات را ترجمه کنند، لغات را جستجو کنند و سؤال بپرسند.',btnSignup:'✓ ثبت نام',btnDict:'📖 لغت‌نامه',btnListen:'🔊 گوش کنید',homeTitle:'خانه',signupTitle:'ثبت نام',dictTitle:'لغت‌نامه مکتب',recipesTitle:'غذاها و چیزهایی برای آوردن',fatimaTitle:'از فاطمه بپرس',joinTitle:'سهم گرفتن به عنوان والد',qrTitle:'QR',infoTitle:'معلومات عملی',parentName:'نام والد',studentName:'نام شاگرد',submitSignup:'ارسال ثبت نام',signupSuccess:'تشکر! ثبت نام ذخیره شد.',fatimaWelcome:'سلام، من درباره روز فرهنگی کمک می‌کنم.',bottomHome:'خانه',bottomDay:'روز',bottomSignup:'ثبت',bottomWords:'لغات',bottomHelp:'کمک'},
+en:{heroKicker:'✨ Digital bridge between school and parents',heroTitle:'Culture Day 2026',heroText:'Saturday 24 May • 10:00 – 14:00 • De Regenboogschool. Parents can sign up, translate information, look up words and ask questions.',btnSignup:'✓ Sign up',btnDict:'📖 Dictionary',btnListen:'🔊 Listen',homeTitle:'Homepage',homeInfo:'Parents immediately see the overview. Every part of this website has a function: sign-up, translation, QR-code, dictionary, parent buddy and practical info.',parentsRegistered:'parents signed up',liveCounter:'Live demo counter',languagesAvailable:'languages available',chooseLang:'Parents choose their language at the top',schoolWords:'school words',withAudio:'With explanation and audio',classMap:'Our class map',clickable:'clickable',programTitle:'Culture day program',programInfo:'This tab shows the program. You can tick off parts during the day.',planning:'Planning',signupTitle:'Sign up',signupInfo:'Parents can register here. In this demo, the registration is saved in the browser.',parentName:'Parent name',studentName:'Student name',classLabel:'Class',classPh:'e.g. 2B',peopleLabel:'Number of people',preferredLang:'Preferred language',phoneLabel:'Phone / WhatsApp',bringLabel:'I want to bring something',bringPh:'Dish, music, story, photos...',needBuddy:'I want language help or a parent buddy',submitSignup:'Send registration',whatsappBtn:'WhatsApp school',signupSuccess:'Thank you! The registration is saved.',dictTitle:'School dictionary',dictInfo:'Search difficult school words. Choose a language and click 🔊.',searchWordPh:'Search CLB, Smartschool, parent meeting...',recipesTitle:'Recipes & things to bring',recipesInfo:'Parents see what is useful to bring and can add an idea.',ideasTitle:'Ideas',addSomething:'Add something',dishName:'Dish/contribution name',dishPh:'e.g. cookies, tea, couscous',remark:'Remark',remarkPh:'e.g. halal, vegetarian, contains nuts...',addBtn:'Add',fatimaTitle:'Ask Fatima',fatimaInfo:'A simple helpdesk for frequently asked questions.',fatimaWelcome:'Hello, I help with questions about culture day.',qTime:'What time?',qFood:'Can I bring food?',qLang:'I do not speak Dutch',qChild:'Can my child come?',chatPh:'Type your question...',joinTitle:'Join as a parent',joinInfo:'Parents choose how they want to help.',helpWith:'I want to help with',languagesLabel:'Language(s)',languagesPh:'e.g. Arabic, Somali, French',joinBtn:'I join',buddyList:'Parent buddy list',qrTitle:'QR-code',qrInfo:'Enter the real online link once the website is online. Then click refresh QR.',scanTitle:'Scan to the website',refreshQR:'Refresh QR',printBtn:'Print',shareBtn:'Share',infoTitle:'Practical info',infoInfo:'All practical info is shown in clear cards.',dateTitle:'Date',dateText:'Saturday 24 May, 10:00–14:00',locationTitle:'Location',locationText:'De Regenboogschool, entrance hall and playground',childrenTitle:'Children welcome',childrenText:'Brothers and sisters may come.',freeTitle:'Free',freeText:'The activity is completely free.',languageHelpTitle:'Language help',languageHelpText:'Parent buddies and translation cards are available.',accessTitle:'Accessible',accessText:'Parents can always ask reception for help.',adminTitle:'Mini admin',adminInfo:'For your presentation: registrations, recipes and parent buddies.',adminSignupsLabel:'Registrations',adminRecipesLabel:'Recipe ideas',adminBuddiesLabel:'Parent buddies',downloadCSV:'Download CSV',clearDemo:'Clear demo data',bottomHome:'Home',bottomDay:'Day',bottomSignup:'Sign up',bottomWords:'Words',bottomHelp:'Help'}
+};
+const tabs=['home','cultuurdag','aanmelden','woordenboek','recepten','fatima','meedoen','qr','info','admin'];
+const countries=[['🇲🇦','Marokko'],['🇹🇷','Turkije'],['🇵🇱','Polen'],['🇸🇴','Somalië'],['🇸🇾','Syrië'],['🇮🇶','Irak'],['🇨🇳','China'],['🇵🇭','Filipijnen'],['🇷🇴','Roemenië'],['🇬🇭','Ghana'],['🇮🇳','India'],['🇳🇱','Nederland']];
+const countryIdea={nl:'Idee: breng een gerecht, verhaal, foto of traditie mee.',fr:'Idée: apportez un plat, une histoire, une photo ou une tradition.',ar:'فكرة: أحضر طبقًا أو قصة أو صورة أو تقليدًا.',tr:'Fikir: bir yemek, hikâye, fotoğraf veya gelenek getirin.',so:'Fikrad: keen cunto, sheeko, sawir ama dhaqan.',ru:'Идея: принесите блюдо, историю, фото или традицию.',fa:'ایده: غذا، داستان، عکس یا سنتی بیاورید.',ps:'نظر: خواړه، کیسه، عکس یا دود راوړئ.',prs:'ایده: غذا، قصه، عکس یا رسم بیاورید.',en:'Idea: bring a dish, story, photo or tradition.'};
+const programBase=[['10:00','Welkom + thee/koffie'],['10:20','Korte uitleg in meerdere talen'],['10:45','Cultuurmarkt opent'],['11:30','Rondleiding door de school'],['12:00','Gerechten delen'],['13:00','Muziek, verhalen en fotohoek'],['13:45','Bedanking + volgende stappen']];
+const recipesBase=[['🍲 Couscous','Kleine porties zijn handig. Vermeld allergenen.'],['🥟 Börek','Makkelijk om te delen op servetten.'],['🍚 Rijstgerecht','Zet erbij of het halal/vegetarisch/pikant is.'],['🍰 Dessert','Kleine stukjes werken best.'],['☕ Thee','Kan gedeeld worden aan de welkomtafel.'],['📸 Foto/verhaal','Geen eten? Breng een foto, verhaal of traditie mee.']];
+const dictionary=[
+{term:'Oudercontact',nl:'Gesprek tussen ouder en leerkracht.',fr:'Réunion parent-professeur.',ar:'اجتماع بين ولي الأمر والمعلم.',tr:'Veli ve öğretmen görüşmesi.',so:'Kulan waalid iyo macallin.',ru:'Встреча родителя с учителем.',fa:'گفتگو بین والد و معلم.',ps:'د والد او ښوونکي لیدنه.',prs:'دیدار والد با معلم.',en:'Parent-teacher meeting.'},
+{term:'CLB',nl:'Centrum dat leerlingen en ouders helpt.',fr:'Centre qui aide élèves et parents.',ar:'مركز يساعد التلاميذ والأهالي.',tr:'Öğrenci ve velilere yardım merkezi.',so:'Xarun caawisa ardayda iyo waalidiinta.',ru:'Центр помощи ученикам и родителям.',fa:'مرکزی برای کمک به دانش‌آموزان و والدین.',ps:'د زده کوونکو او والدینو د مرستې مرکز.',prs:'مرکز کمک برای شاگردان و والدین.',en:'Student support centre.'},
+{term:'Afwezigheid',nl:'Wanneer een leerling niet op school is.',fr:'Quand un élève n’est pas à l’école.',ar:'عندما لا يكون التلميذ في المدرسة.',tr:'Öğrencinin okulda olmaması.',so:'Marka ardaygu dugsiga imaan waayo.',ru:'Когда ученик отсутствует в школе.',fa:'وقتی دانش‌آموز در مدرسه نیست.',ps:'کله چې زده کوونکی ښوونځي کې نه وي.',prs:'وقتی شاگرد در مکتب نیست.',en:'Absence.'},
+{term:'Smartschool',nl:'Digitaal platform van de school.',fr:'Plateforme numérique de l’école.',ar:'منصة رقمية للمدرسة.',tr:'Okulun dijital platformu.',so:'Barnaamijka internetka ee dugsiga.',ru:'Цифровая платформа школы.',fa:'پلتفرم دیجیتال مدرسه.',ps:'د ښوونځي ډیجیټل سیستم.',prs:'سیستم دیجیتلی مکتب.',en:'Digital school platform.'},
+{term:'Huiswerk',nl:'Taken die leerlingen thuis maken.',fr:'Travail à faire à la maison.',ar:'واجبات يقوم بها التلميذ في البيت.',tr:'Evde yapılan ödevler.',so:'Shaqo guriga lagu qabto.',ru:'Домашнее задание.',fa:'تکالیف خانه.',ps:'کورنی کار.',prs:'کار خانگی.',en:'Homework.'},
+{term:'Brief',nl:'Bericht van school voor ouders.',fr:'Message de l’école aux parents.',ar:'رسالة من المدرسة للأهل.',tr:'Okuldan velilere mesaj.',so:'Fariin dugsiga ka timid.',ru:'Сообщение школы родителям.',fa:'پیام مدرسه برای والدین.',ps:'د ښوونځي پیغام والدینو ته.',prs:'پیام مکتب برای والدین.',en:'School message.'},
+{term:'Toestemming',nl:'Ouder geeft akkoord.',fr:'Le parent donne son accord.',ar:'موافقة ولي الأمر.',tr:'Velinin onay vermesi.',so:'Waalidku wuu oggolaaday.',ru:'Согласие родителя.',fa:'اجازه والدین.',ps:'د والد اجازه.',prs:'اجازه والد.',en:'Permission.'},
+{term:'Rapport',nl:'Overzicht van resultaten van de leerling.',fr:'Bulletin avec les résultats.',ar:'نتائج التلميذ.',tr:'Öğrencinin sonuçları.',so:'Natiijooyinka ardayga.',ru:'Оценки ученика.',fa:'کارنامه دانش‌آموز.',ps:'د زده کوونکي پایلې.',prs:'نتایج شاگرد.',en:'Report card.'}
+];
+let currentLang=localStorage.getItem('schoolbrug_lang') || 'nl';
+function t(key){return (translations[currentLang]&&translations[currentLang][key]) || base[key] || key}
+function store(key){return JSON.parse(localStorage.getItem(key)||'[]')}
+function save(key,val){localStorage.setItem(key,JSON.stringify(val))}
+function init(){
+ document.getElementById('langs').innerHTML=languages.map(l=>'<button title="'+l[2]+'" onclick="setLanguage(\''+l[0]+'\')" id="lang_'+l[0]+'">'+l[1]+'</button>').join('');
+ document.getElementById('nav').innerHTML=tabs.map(id=>'<button onclick="openTab(\''+id+'\')" id="nav_'+id+'"></button>').join('');
+ document.getElementById('taalSelect').innerHTML=languages.map(l=>'<option>'+l[2]+'</option>').join('');
+ document.getElementById('dictLang').innerHTML=languages.map(l=>'<option value="'+l[0]+'">'+l[2]+'</option>').join('');
+ document.getElementById('signupForm').addEventListener('submit',submitSignup);
+ document.getElementById('qrUrl').value=location.href.startsWith('file')?'https://jouw-school-site.netlify.app':location.href;
+ setLanguage(currentLang); openTab('home'); makeQR(); updateCounters();
+}
+function setLanguage(l){
+ currentLang=l; localStorage.setItem('schoolbrug_lang',l);
+ document.documentElement.lang=l; document.body.classList.toggle('rtl',rtl.includes(l)); document.documentElement.dir=rtl.includes(l)?'rtl':'ltr';
+ document.querySelectorAll('.langs button').forEach(b=>b.classList.remove('active')); const lb=document.getElementById('lang_'+l); if(lb)lb.classList.add('active');
+ document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=t(el.getAttribute('data-t'))});
+ document.querySelectorAll('[data-ph]').forEach(el=>{el.placeholder=t(el.getAttribute('data-ph'))});
+ tabs.forEach(id=>{const b=document.getElementById('nav_'+id); if(b)b.textContent=(labels[l]&&labels[l][id])||labels.nl[id]});
+ document.getElementById('dictLang').value=l;
+ renderCountries(); renderProgram(); renderDictionary(); renderRecipes(); renderBuddies(); renderAdmin();
+}
+function openTab(id){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));document.getElementById('nav_'+id).classList.add('active');window.scrollTo({top:90,behavior:'smooth'})}
+function renderCountries(){document.getElementById('countries').innerHTML=countries.map((c,i)=>'<div class="tile click" onclick="showCountry('+i+')"><span>'+c[0]+'</span><div><b>'+c[1]+'</b><small>'+t('clickable')+'</small></div></div>').join('')}
+function showCountry(i){const n=document.getElementById('countryNotice');n.style.display='block';n.textContent=countries[i][0]+' '+countries[i][1]+': '+(countryIdea[currentLang]||countryIdea.nl)}
+function renderProgram(){const done=store('done');document.getElementById('programList').innerHTML=programBase.map((p,i)=>'<div class="row '+(done.includes(i)?'done':'')+'"><div class="time">'+p[0]+'</div><div><b>'+p[1]+'</b><br><small>'+t('languageHelpText')+'</small></div><button class="btn orange" onclick="toggleProgram('+i+')">'+(done.includes(i)?'↩':'✓')+'</button></div>').join('');document.getElementById('programCount').textContent=done.length+'/'+programBase.length}
+function toggleProgram(i){let done=store('done');done=done.includes(i)?done.filter(x=>x!==i):done.concat([i]);save('done',done);renderProgram()}
+function submitSignup(e){e.preventDefault();const data=Object.fromEntries(new FormData(e.target).entries());data.datum=new Date().toLocaleString();const arr=store('signups');arr.push(data);save('signups',arr);document.getElementById('signupNotice').style.display='block';e.target.reset();renderAdmin();updateCounters()}
+function renderDictionary(){const q=(document.getElementById('wordSearch').value||'').toLowerCase();const l=document.getElementById('dictLang').value||currentLang;const list=dictionary.filter(x=>x.term.toLowerCase().includes(q)||x.nl.toLowerCase().includes(q)||(x[l]||'').toLowerCase().includes(q));document.getElementById('dictionary').innerHTML=list.length?list.map(x=>'<div class="word"><b>'+x.term+'</b><span>'+x.nl+'</span><span>'+((x[l]||x.en))+'</span><button class="btn orange" onclick="speakText(this.parentElement.innerText)">🔊</button></div>').join(''):'<p>Geen woord gevonden.</p>'}
+function renderRecipes(){document.getElementById('recipeIdeas').innerHTML=recipesBase.map(r=>'<div class="tile"><span>'+r[0].split(' ')[0]+'</span><div><b>'+r[0].slice(2)+'</b><small>'+r[1]+'</small></div></div>').join('');const arr=store('recipes');document.getElementById('customRecipes').innerHTML=arr.length?arr.map(x=>'<div class="item"><b>'+x.name+'</b><br><small>'+(x.note||'')+' • '+x.datum+'</small></div>').join(''):'<small>'+t('recipesInfo')+'</small>'}
+function addRecipe(){const name=document.getElementById('recipeName').value.trim();const note=document.getElementById('recipeNote').value.trim();if(!name)return;const arr=store('recipes');arr.push({name,note,datum:new Date().toLocaleString()});save('recipes',arr);document.getElementById('recipeName').value='';document.getElementById('recipeNote').value='';renderRecipes();renderAdmin()}
+function renderBuddies(){const task=document.getElementById('buddyTask'); task.innerHTML=['Vertalen / ouderbuddy','Eten klaarzetten','Rondleiding geven','Fotohoek helpen','Muziek of verhaal delen'].map(x=>'<option>'+x+'</option>').join('');const arr=store('buddies');document.getElementById('buddyCount').textContent=arr.length;document.getElementById('buddyList').innerHTML=arr.length?arr.map(x=>'<div class="item"><b>'+x.name+'</b><br><small>'+x.task+' • '+(x.taal||'')+'</small></div>').join(''):'<small>'+t('joinInfo')+'</small>'}
+function addBuddy(){const name=document.getElementById('buddyName').value.trim();if(!name)return;const task=document.getElementById('buddyTask').value;const taal=document.getElementById('buddyLang').value.trim();const arr=store('buddies');arr.push({name,task,taal});save('buddies',arr);document.getElementById('buddyName').value='';document.getElementById('buddyLang').value='';renderBuddies();renderAdmin()}
+function ask(type){const a={time:{nl:'De cultuurdag is van 10:00 tot 14:00.',en:'Culture day is from 10:00 to 14:00.',fr:'La journée est de 10:00 à 14:00.',ar:'اليوم الثقافي من 10:00 إلى 14:00.'},food:{nl:'Ja, je mag eten meebrengen. Vermeld allergieën.',en:'Yes, you may bring food. Mention allergies.',fr:'Oui, vous pouvez apporter un plat. Mentionnez les allergies.',ar:'نعم، يمكن إحضار الطعام. اذكر الحساسية.'},language:{nl:'Geen probleem. Er is taalhulp en er zijn ouderbuddy’s.',en:'No problem. Language help and parent buddies are available.',fr:'Pas de problème. Il y a une aide linguistique.',ar:'لا مشكلة. توجد مساعدة لغوية.'},child:{nl:'Ja, kinderen, broers en zussen zijn welkom.',en:'Yes, children, brothers and sisters are welcome.',fr:'Oui, les enfants, frères et sœurs sont bienvenus.',ar:'نعم، الأطفال والإخوة والأخوات مرحب بهم.'}};addMsg(t('q'+type.charAt(0).toUpperCase()+type.slice(1))||type,'me');addMsg((a[type]&& (a[type][currentLang]||a[type].nl))||'Neem contact op via WhatsApp.','bot')}
+function askCustom(){const input=document.getElementById('chatInput');if(!input.value.trim())return;addMsg(input.value,'me');addMsg(currentLang==='en'?'Please contact the school via WhatsApp for this question.':'Voor deze vraag kan je best WhatsApp gebruiken of aan de ouderbuddy vragen.','bot');input.value=''}
+function addMsg(text,who){const c=document.getElementById('chat');const div=document.createElement('div');div.className='msg '+who;div.textContent=text;c.appendChild(div);c.scrollTop=c.scrollHeight}
+function makeQR(){const url=document.getElementById('qrUrl').value||location.href;document.getElementById('qrCode').innerHTML='<img alt="QR-code" style="max-width:220px;width:100%;height:auto" src="https://api.qrserver.com/v1/create-qr-code/?size=260x260&data='+encodeURIComponent(url)+'">'}
+function renderAdmin(){const s=store('signups'),r=store('recipes'),b=store('buddies');document.getElementById('adminSignups').textContent=s.length;document.getElementById('adminRecipes').textContent=r.length;document.getElementById('adminBuddies').textContent=b.length;document.getElementById('adminList').innerHTML=s.length?s.map(x=>'<div class="item"><b>'+(x.ouder||'-')+'</b> — '+(x.leerling||'-')+'<br><small>'+(x.taal||'')+' • '+(x.telefoon||'')+' • '+(x.datum||'')+'</small></div>').join(''):'<p>'+t('adminInfo')+'</p>'}
+function updateCounters(){document.getElementById('countParents').textContent=23+store('signups').length;renderAdmin()}
+function clearDemo(){['signups','recipes','buddies','done'].forEach(k=>localStorage.removeItem(k));renderProgram();renderRecipes();renderBuddies();renderAdmin();updateCounters()}
+function downloadCSV(){const s=store('signups');const keys=['ouder','leerling','klas','personen','taal','telefoon','meebrengen','datum'];const rows=[keys].concat(s.map(x=>keys.map(k=>x[k]||'')));const csv=rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='aanmeldingen-cultuurdag.csv';a.click()}
+function whatsapp(){window.open('https://wa.me/32000000000?text=Hallo%2C%20ik%20heb%20een%20vraag%20over%20de%20cultuurdag.','_blank')}
+function shareSite(){if(navigator.share){navigator.share({title:'Cultuurdag',url:location.href})}else{navigator.clipboard.writeText(location.href);alert('Link gekopieerd')}}
+function speakText(text){const u=new SpeechSynthesisUtterance(text);speechSynthesis.cancel();speechSynthesis.speak(u)}
+window.addEventListener('DOMContentLoaded',init);
+</script>
+</body>
+</html>
